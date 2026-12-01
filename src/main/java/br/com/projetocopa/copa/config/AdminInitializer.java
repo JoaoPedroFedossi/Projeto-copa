@@ -16,7 +16,11 @@ public class AdminInitializer {
                 Usuario novo = new Usuario();
                 novo.setNome("ADMIN");
                 novo.setSenha("9e10");
+
                 novo.setGemas(100000);
+
+                novo.setGemas(1000);
+
                 novo.setPerfil("ADMIN");
                 return novo;
             });
@@ -26,6 +30,7 @@ public class AdminInitializer {
             admin.setPerfil("ADMIN");
             if (admin.getGemas() == null) admin.setGemas(1000);
             repository.save(admin);
+
 
             repository.findAll().stream()
                     .filter(u -> u.getPerfil() == null || u.getPerfil().isBlank())
